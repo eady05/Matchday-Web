@@ -1,5 +1,6 @@
 // filepath: app/(tabs)/page.tsx
 import Link from "next/link";
+import Image from "next/image";
 import { MapPin, Calendar, Users, BookOpen, Bell, User } from "lucide-react";
 
 // 더미 데이터
@@ -41,16 +42,32 @@ const recentRecords = [
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen">
       {/* Header */}
-      <header className="bg-white shadow-sm sticky top-0 z-10">
+      <header className="bg-white/90 backdrop-blur sticky top-0 z-10 border-b border-gray-200">
         <div className="flex items-center justify-between px-4 py-4">
-          <h1 className="text-xl font-bold text-gray-900">Sports</h1>
+          <div className="flex items-center gap-2">
+            <Image
+              src="/brand/matchday.svg"
+              alt="Matchday"
+              width={28}
+              height={28}
+            />
+            <h1 className="text-xl font-bold text-gray-900">Matchday</h1>
+          </div>
           <div className="flex gap-3">
-            <button className="text-gray-600">
+            <button
+              type="button"
+              className="inline-flex items-center justify-center w-10 h-10 rounded-xl text-gray-700 hover:bg-gray-100 transition-colors"
+              aria-label="알림"
+            >
               <Bell className="w-6 h-6" />
             </button>
-            <button className="text-gray-600">
+            <button
+              type="button"
+              className="inline-flex items-center justify-center w-10 h-10 rounded-xl text-gray-700 hover:bg-gray-100 transition-colors"
+              aria-label="내 정보"
+            >
               <User className="w-6 h-6" />
             </button>
           </div>
@@ -59,17 +76,17 @@ export default function Home() {
 
       <div className="p-4 space-y-6">
         {/* Hero - 내 주변 경기 찾기 */}
-        <section className="bg-gradient-to-r from-blue-500 to-blue-600 rounded-2xl p-6 text-white">
+        <section className="bg-gradient-to-r from-slate-900 to-slate-800 rounded-2xl p-6 text-white">
           <h2 className="text-lg font-semibold mb-2 flex items-center gap-2">
             <MapPin className="w-5 h-5" />
             내 주변 경기 찾기
           </h2>
-          <p className="text-blue-100 text-sm mb-4">
+          <p className="text-slate-200 text-sm mb-4">
             지금 바로 가까운 경기장을 찾아보세요
           </p>
           <Link
             href="/matches"
-            className="inline-block bg-white text-blue-600 px-4 py-2 rounded-full text-sm font-medium"
+            className="inline-block bg-white text-slate-900 px-4 py-2 rounded-full text-sm font-medium"
           >
             지도에서 보기 →
           </Link>
@@ -82,7 +99,10 @@ export default function Home() {
             <Calendar className="w-5 h-5" />
             오늘의 경기
           </h3>
-            <Link href="/matches" className="text-sm text-blue-600">
+            <Link
+              href="/matches"
+              className="text-sm text-cyan-700 hover:text-cyan-800"
+            >
               전체 보기 →
             </Link>
           </div>
@@ -121,17 +141,22 @@ export default function Home() {
             <Users className="w-5 h-5" />
             Match Mate
           </h3>
-            <Link href="/mates" className="text-sm text-blue-600">
+            <Link
+              href="/mates"
+              className="text-sm text-cyan-700 hover:text-cyan-800"
+            >
               전체 보기 →
             </Link>
           </div>
           <div className="bg-white rounded-xl p-4 shadow-sm border border-gray-100">
             <p className="text-gray-600 text-sm">
-              오늘 경기 보는 팬들이 <span className="font-semibold text-blue-600">12명</span> 있어요!
+              오늘 경기 보는 팬들이{" "}
+              <span className="font-semibold text-cyan-700">12명</span>{" "}
+              있어요!
             </p>
             <Link
               href="/mates"
-              className="mt-3 inline-block w-full text-center bg-blue-50 text-blue-600 py-2 rounded-lg text-sm font-medium"
+              className="mt-3 inline-block w-full text-center bg-cyan-50 text-cyan-700 py-2 rounded-lg text-sm font-medium hover:bg-cyan-100 transition-colors"
             >
               같은 경기 보는 팬 찾기
             </Link>
@@ -145,7 +170,10 @@ export default function Home() {
             <BookOpen className="w-5 h-5" />
             최근 기록
           </h3>
-            <Link href="/records" className="text-sm text-blue-600">
+            <Link
+              href="/records"
+              className="text-sm text-cyan-700 hover:text-cyan-800"
+            >
               전체 보기 →
             </Link>
           </div>

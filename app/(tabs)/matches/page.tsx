@@ -40,14 +40,25 @@ const matches = [
   },
 ];
 
+const filters = ["전체", "야구", "축구", "농구"] as const;
+
 export default function MatchesPage() {
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen">
       {/* Header */}
-      <header className="bg-white shadow-sm sticky top-0 z-10">
+      <header className="bg-white/90 backdrop-blur sticky top-0 z-10 border-b border-gray-200">
         <div className="flex items-center justify-between px-4 py-4">
-          <h1 className="text-xl font-bold text-gray-900">Matches</h1>
-          <button className="text-gray-600">
+          <div>
+            <h1 className="text-xl font-bold text-gray-900">경기</h1>
+            <p className="text-xs text-gray-500 mt-0.5">
+              가까운 경기장에서 오늘의 직관을 찾아보세요
+            </p>
+          </div>
+          <button
+            type="button"
+            className="inline-flex items-center justify-center w-10 h-10 rounded-xl text-gray-700 hover:bg-gray-100 transition-colors"
+            aria-label="지도로 보기"
+          >
             <Map className="w-6 h-6" />
           </button>
         </div>
@@ -59,25 +70,30 @@ export default function MatchesPage() {
           <input
             type="text"
             placeholder="경기장 또는 팀 검색"
-            className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 pl-10"
+            className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white focus:outline-none focus:ring-2 focus:ring-cyan-500 pl-10"
           />
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
         </div>
 
         {/* 필터 */}
         <div className="flex gap-2 mb-4 overflow-x-auto">
-          <button className="px-4 py-2 bg-blue-600 text-white rounded-full text-sm whitespace-nowrap">
-            전체
-          </button>
-          <button className="px-4 py-2 bg-white text-gray-600 border border-gray-200 rounded-full text-sm whitespace-nowrap">
-            야구
-          </button>
-          <button className="px-4 py-2 bg-white text-gray-600 border border-gray-200 rounded-full text-sm whitespace-nowrap">
-            축구
-          </button>
-          <button className="px-4 py-2 bg-white text-gray-600 border border-gray-200 rounded-full text-sm whitespace-nowrap">
-            농구
-          </button>
+          {filters.map((label, index) => {
+            const isActive = index === 0;
+            return (
+              <button
+                key={label}
+                type="button"
+                className={[
+                  "px-4 py-2 rounded-full text-sm whitespace-nowrap border transition-colors",
+                  isActive
+                    ? "bg-slate-900 text-white border-slate-900"
+                    : "bg-white text-gray-700 border-gray-200 hover:bg-gray-50",
+                ].join(" ")}
+              >
+                {label}
+              </button>
+            );
+          })}
         </div>
 
         {/* 경기 목록 */}
@@ -85,7 +101,7 @@ export default function MatchesPage() {
           {matches.map((match) => (
             <div
               key={match.id}
-              className="bg-white rounded-xl p-4 shadow-sm border border-gray-100"
+              className="bg-white rounded-2xl p-4 shadow-sm border border-gray-100"
             >
               <div className="flex items-center justify-between mb-2">
                 <span className="text-xs text-gray-500">{match.league}</span>
@@ -107,7 +123,10 @@ export default function MatchesPage() {
                   <MapPin className="w-3 h-3" />
                   {match.stadium}
                 </span>
-                <button className="text-blue-600 text-sm font-medium">
+                <button
+                  type="button"
+                  className="text-cyan-700 hover:text-cyan-800 text-sm font-medium"
+                >
                   지도 보기
                 </button>
               </div>

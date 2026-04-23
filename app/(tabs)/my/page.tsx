@@ -11,17 +11,20 @@ const menuItems = [
 
 export default function MyPage() {
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen">
       {/* Header */}
-      <header className="bg-white shadow-sm sticky top-0 z-10">
-        <div className="flex items-center justify-between px-4 py-4">
-          <h1 className="text-xl font-bold text-gray-900">My</h1>
+      <header className="bg-white/90 backdrop-blur sticky top-0 z-10 border-b border-gray-200">
+        <div className="px-4 py-4">
+          <h1 className="text-xl font-bold text-gray-900">마이페이지</h1>
+          <p className="text-xs text-gray-500 mt-0.5">
+            내 직관 기록과 설정을 관리해요
+          </p>
         </div>
       </header>
 
       <div className="p-4">
         {/* 프로필 */}
-        <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-100 mb-6">
+        <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 mb-6">
           <div className="flex items-center gap-4">
             <div className="w-16 h-16 bg-gray-200 rounded-full flex items-center justify-center">
               <User className="w-8 h-8 text-gray-400" />
@@ -29,10 +32,13 @@ export default function MyPage() {
             <div>
               <h3 className="font-semibold text-gray-900">사용자</h3>
               <p className="text-sm text-gray-500">user@example.com</p>
-              <p className="text-xs text-blue-600 mt-1">응원팀: 삼성 라이온즈</p>
+              <p className="text-xs text-cyan-700 mt-1">응원팀: 기아 타이거즈</p>
             </div>
           </div>
-          <button className="mt-4 w-full py-2 border border-gray-200 rounded-lg text-sm text-gray-600">
+          <button
+            type="button"
+            className="mt-4 w-full py-2 border border-gray-200 rounded-xl text-sm text-gray-700 hover:bg-gray-50 transition-colors"
+          >
             프로필 편집
           </button>
         </div>
@@ -58,10 +64,11 @@ export default function MyPage() {
         </div>
 
         {/* 메뉴 */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+        <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
           {menuItems.map((item, index) => (
             <button
               key={index}
+              type="button"
               className="w-full flex items-center gap-3 px-4 py-4 border-b border-gray-100 last:border-b-0 hover:bg-gray-50"
             >
               <item.icon className="w-5 h-5 text-gray-600" />
@@ -72,7 +79,10 @@ export default function MyPage() {
         </div>
 
         {/* 로그아웃 */}
-        <button className="mt-6 w-full py-3 text-red-600 font-medium flex items-center justify-center gap-2">
+        <button
+          type="button"
+          className="mt-6 w-full py-3 text-red-600 font-medium flex items-center justify-center gap-2"
+        >
           <LogOut className="w-5 h-5" />
           로그아웃
         </button>

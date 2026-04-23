@@ -42,11 +42,14 @@ const mates = [
 
 export default function MatesPage() {
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen">
       {/* Header */}
-      <header className="bg-white shadow-sm sticky top-0 z-10">
-        <div className="flex items-center justify-between px-4 py-4">
-          <h1 className="text-xl font-bold text-gray-900">Match Mate</h1>
+      <header className="bg-white/90 backdrop-blur sticky top-0 z-10 border-b border-gray-200">
+        <div className="px-4 py-4">
+          <h1 className="text-xl font-bold text-gray-900">메이트</h1>
+          <p className="text-xs text-gray-500 mt-0.5">
+            같은 경기 보러 가는 팬들과 연결해요
+          </p>
         </div>
       </header>
 
@@ -56,20 +59,29 @@ export default function MatesPage() {
           <input
             type="text"
             placeholder="팀 또는 경기장 검색"
-            className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 pl-10"
+            className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white focus:outline-none focus:ring-2 focus:ring-cyan-500 pl-10"
           />
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
         </div>
 
         {/* 필터 */}
         <div className="flex gap-2 mb-4 overflow-x-auto">
-          <button className="px-4 py-2 bg-blue-600 text-white rounded-full text-sm whitespace-nowrap">
+          <button
+            type="button"
+            className="px-4 py-2 bg-slate-900 text-white border border-slate-900 rounded-full text-sm whitespace-nowrap"
+          >
             전체
           </button>
-          <button className="px-4 py-2 bg-white text-gray-600 border border-gray-200 rounded-full text-sm whitespace-nowrap">
+          <button
+            type="button"
+            className="px-4 py-2 bg-white text-gray-700 border border-gray-200 rounded-full text-sm whitespace-nowrap hover:bg-gray-50"
+          >
             오늘 경기
           </button>
-          <button className="px-4 py-2 bg-white text-gray-600 border border-gray-200 rounded-full text-sm whitespace-nowrap">
+          <button
+            type="button"
+            className="px-4 py-2 bg-white text-gray-700 border border-gray-200 rounded-full text-sm whitespace-nowrap hover:bg-gray-50"
+          >
             내 팀 팬
           </button>
         </div>
@@ -79,10 +91,10 @@ export default function MatesPage() {
           {mates.map((mate) => (
             <div
               key={mate.id}
-              className="bg-white rounded-xl p-4 shadow-sm border border-gray-100"
+              className="bg-white rounded-2xl p-4 shadow-sm border border-gray-100"
             >
               <div className="flex items-start gap-3">
-                <div className="w-12 h-12 bg-gray-200 rounded-full flex items-center justify-center text-2xl">
+                <div className="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center text-2xl">
                   {mate.avatar}
                 </div>
                 <div className="flex-1">
@@ -91,8 +103,8 @@ export default function MatesPage() {
                     <span className="text-xs text-gray-400">{mate.date}</span>
                   </div>
                   <p className="text-sm text-gray-500 mt-1">{mate.intro}</p>
-                  <div className="flex items-center gap-2 mt-2">
-                    <span className="text-xs bg-blue-50 text-blue-600 px-2 py-1 rounded-full">
+                  <div className="flex items-center gap-2 mt-2 flex-wrap">
+                    <span className="text-xs bg-cyan-50 text-cyan-700 px-2 py-1 rounded-full">
                       ⚾ {mate.team}
                     </span>
                     <span className="text-xs text-gray-500 flex items-center gap-1">
@@ -102,7 +114,10 @@ export default function MatesPage() {
                   </div>
                 </div>
               </div>
-              <button className="mt-3 w-full py-2 bg-blue-600 text-white rounded-lg text-sm font-medium flex items-center justify-center gap-2">
+              <button
+                type="button"
+                className="mt-3 w-full py-2 bg-slate-900 hover:bg-slate-800 transition-colors text-white rounded-xl text-sm font-medium flex items-center justify-center gap-2"
+              >
                 <MessageCircle className="w-4 h-4" />
                 연결하기
               </button>

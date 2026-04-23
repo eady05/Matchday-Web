@@ -42,12 +42,21 @@ const records = [
 
 export default function RecordsPage() {
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen">
       {/* Header */}
-      <header className="bg-white shadow-sm sticky top-0 z-10">
+      <header className="bg-white/90 backdrop-blur sticky top-0 z-10 border-b border-gray-200">
         <div className="flex items-center justify-between px-4 py-4">
-          <h1 className="text-xl font-bold text-gray-900">Records</h1>
-          <button className="text-blue-600 text-sm font-medium flex items-center gap-1">
+          <div>
+            <h1 className="text-xl font-bold text-gray-900">기록</h1>
+            <p className="text-xs text-gray-500 mt-0.5">
+              경기장 경험을 사진과 한줄로 남겨요
+            </p>
+          </div>
+          <button
+            type="button"
+            className="text-cyan-700 hover:text-cyan-800 text-sm font-medium inline-flex items-center gap-1"
+            aria-label="기록하기"
+          >
             <Plus className="w-4 h-4" />
             기록하기
           </button>
@@ -79,7 +88,7 @@ export default function RecordsPage() {
           {records.map((record) => (
             <div
               key={record.id}
-              className="bg-white rounded-xl overflow-hidden shadow-sm border border-gray-100"
+              className="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100"
             >
               <div className="h-32 bg-gray-200 flex items-center justify-center">
                 <span className="text-4xl">🏟️</span>
@@ -105,9 +114,9 @@ export default function RecordsPage() {
                 <div className="flex items-center justify-between mt-3">
                   <span className="text-xs text-gray-400">{record.date}</span>
                   <span className="text-xs text-gray-500 flex items-center gap-1">
-                  <Camera className="w-3 h-3" />
-                  {record.photos}장
-                </span>
+                    <Camera className="w-3 h-3" />
+                    {record.photos}장
+                  </span>
                 </div>
               </div>
             </div>

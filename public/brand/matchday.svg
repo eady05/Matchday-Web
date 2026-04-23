@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Matchday</title>
+  <desc id="desc">Matchday monogram logo</desc>
+  <defs>
+    <linearGradient id="g" x1="12" y1="10" x2="54" y2="56" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0B1220"/>
+      <stop offset="0.6" stop-color="#0F172A"/>
+      <stop offset="1" stop-color="#111827"/>
+    </linearGradient>
+    <filter id="s" x="0" y="0" width="64" height="64" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feOffset dy="1"/>
+      <feGaussianBlur stdDeviation="2.2"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.14 0"/>
+      <feBlend in2="BackgroundImageFix" mode="normal"/>
+      <feBlend in="SourceGraphic" mode="normal"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#s)">
+    <circle cx="32" cy="32" r="22" fill="url(#g)"/>
+  </g>
+  <circle cx="32" cy="32" r="22.5" stroke="#06B6D4" stroke-opacity="0.22"/>
+
+  <path
+    d="M18 42V22L26.5 32L32 25.5L37.5 32L46 22V42"
+    stroke="white"
+    stroke-width="4.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M38 22V42H44C49.5 42 52 37.6 52 32C52 26.4 49.5 22 44 22H38"
+    stroke="white"
+    stroke-width="4.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    opacity="0.95"
+  />
+  <path
+    d="M16 44C23.5 49 40.5 49 48 44"
+    stroke="white"
+    stroke-width="3"
+    stroke-linecap="round"
+    opacity="0.6"
+  />
+</svg>
