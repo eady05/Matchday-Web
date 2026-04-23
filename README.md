@@ -1,36 +1,82 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Matchday Web
+
+Matchday는 경기장 경험을 기록하고, 같은 경기를 보는 팬들과 연결되는 모바일 우선 웹 서비스입니다.
+현재는 UI 프로토타입 중심으로 구성되어 있으며, 주요 화면과 라우팅 구조를 먼저 구현한 상태입니다.
+
+## Tech Stack
+
+- Next.js 16 (App Router)
+- React 19
+- TypeScript
+- Tailwind CSS v4
+- lucide-react
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+브라우저에서 `http://localhost:3000`으로 접속합니다.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run dev    # 개발 서버 실행
+npm run build  # 프로덕션 빌드
+npm run start  # 빌드 결과 실행
+npm run lint   # ESLint 검사
+```
 
-## Learn More
+## Route Overview
 
-To learn more about Next.js, take a look at the following resources:
+### Tabs
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `/` : 홈
+- `/matches` : 경기 목록
+- `/mates` : 메이트 탐색
+- `/records` : 직관 기록
+- `/my` : 마이페이지
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Auth
 
-## Deploy on Vercel
+- `/login` : 로그인
+- `/signup` : 회원가입
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Project Structure
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```text
+app/
+  layout.tsx                 # 루트 레이아웃
+  globals.css                # 글로벌 스타일
+  (tabs)/
+    layout.tsx               # 탭 공통 레이아웃 + 하단 네비게이션
+    page.tsx                 # 홈
+    matches/page.tsx         # 경기
+    mates/page.tsx           # 메이트
+    records/page.tsx         # 기록
+    my/page.tsx              # 마이페이지
+  (auth)/
+    layout.tsx               # 인증 레이아웃
+    login/page.tsx           # 로그인
+    signup/page.tsx          # 회원가입
+components/
+  BottomNav.tsx              # 하단 탭 네비게이션
+public/
+  brand/matchday.svg         # 브랜드 로고
+```
+
+## Current Status
+
+- 주요 탭 5개 UI 구현 완료
+- 인증 화면(로그인/회원가입) UI 구현 완료
+- 하단 탭 네비게이션 활성 상태 처리 구현
+- 더미 데이터 기반 화면 구성
+
+## Next Steps
+
+- API 연동 (인증, 경기 목록, 기록 CRUD)
+- 전역 상태 관리 도입
+- 폼 검증 및 에러 처리 강화
+- 테스트 코드 추가
